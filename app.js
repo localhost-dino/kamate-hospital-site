@@ -144,3 +144,15 @@ if (top2) top2.addEventListener('click', () => scrollTo({ top: 0, behavior: calm
 if (matchMedia('(hover: hover)').matches) $$('.wcard, .dcard, .qgrid a').forEach(c => c.addEventListener('pointermove', e => {
   const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
 }));
+
+/* quick booking card on home: hands name/phone/department to the full form (kept in this tab only) */
+const qf = $('.qform');
+if (qf) qf.addEventListener('submit', e => {
+  e.preventDefault();
+  const ph = qf.ph.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), ok = qf.n.value.trim().length >= 2 && /^[6-9]\d{9}$/.test(ph);
+  $('.ferr', qf).hidden = ok; qf.ph.setAttribute('aria-invalid', !ok);
+  if (!ok) { (qf.n.value.trim().length < 2 ? qf.n : qf.ph).focus(); return; }
+  try { sessionStorage.setItem('kq', JSON.stringify({ n: qf.n.value.trim(), ph, dep: qf.dep.selectedIndex })); } catch (_) {}
+  location.href = qf.getAttribute('action');
+});
+if (f) { try { const q = JSON.parse(sessionStorage.getItem('kq') || 'null'); if (q) { sessionStorage.removeItem('kq'); f.n.value = q.n; f.ph.value = q.ph; f.dep.selectedIndex = q.dep; $('[data-next]', f).click(); } } catch (_) {} }
