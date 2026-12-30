@@ -277,3 +277,60 @@ h2{font-size:clamp(32px,3.6vw,54px)}
  .hero:before,.why:before{display:none}
 }
 :lang(mr) :is(h1,h2,h3,p){text-wrap:wrap}
+
+/* ===== v4 motion layer ===== */
+.prog{position:fixed;inset:0 auto auto 0;height:3px;width:100%;transform:scaleX(var(--p,0));transform-origin:0 50%;background:linear-gradient(90deg,var(--gold),var(--turq));z-index:60;pointer-events:none}
+/* hero: drifting light, floating chips, live dot, parallax */
+.hero .glow{position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 30%,#2dd4bf33,transparent 70%),radial-gradient(35% 30% at 80% 70%,#5eead426,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,-4%,0) rotate(8deg)}}
+.hero .chip1,.hero .chip2,.hero .chip3{animation:float-in .9s var(--ease) both,bob 6s ease-in-out 1s infinite}
+.hero .chip2{animation-delay:.15s,1.6s}.hero .chip3{animation-delay:.3s,2.2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.strip span .ic,.chip2 .ic{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.hvis .hp1 img{transform:translate3d(0,var(--py,0),0) scale(1.06);transition:transform .1s linear}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wordin .8s var(--ease) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+/* marquee */
+.marq{overflow:hidden;background:var(--night);color:#fff;padding:16px 0;border-block:1px solid var(--line-d);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+.mtrack span{display:inline-flex;align-items:center;gap:12px;padding:0 30px;font-family:var(--serif);font-size:clamp(17px,1.6vw,22px);white-space:nowrap}
+.mtrack .ic{width:20px;height:20px;color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* cards: lift + cursor spotlight */
+.wcard,.t,.dcard,.qgrid a{position:relative;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.wcard:after,.dcard:after,.qgrid a:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#2dd4bf2e,transparent 60%)}
+@media(hover:hover){.wcard:hover,.dcard:hover,.qgrid a:hover,.t:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px #073b3659}.wcard:hover:after,.dcard:hover:after,.qgrid a:hover:after{opacity:1}
+ .wcard:hover .ic,.qgrid a:hover .ic{animation:beat 1.2s ease-in-out}}
+.t .tim img{transition:transform .8s var(--ease)}.t:hover .tim img{transform:scale(1.08)}
+/* buttons: shine sweep */
+.btn.gold{position:relative;overflow:hidden}
+.btn.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff70 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn.gold:hover:after{transform:translateX(120%)}
+/* stagger children of grids */
+.js .rv.in .ic{animation:pop .6s var(--ease) both .15s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* FAQ smooth */
+details summary{cursor:pointer}details[open] p{animation:rise .45s var(--ease)}
+/* floating WhatsApp + back to top */
+.wa,.totop{position:fixed;right:20px;z-index:40;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer}
+.wa{bottom:24px;background:#25d366;color:#fff;box-shadow:0 12px 30px -8px #25d36699}
+.wa .ic{width:30px;height:30px;fill:currentColor;stroke:none}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:-1;animation:pulse 2.2s ease-out infinite}
+.totop{bottom:92px;width:46px;height:46px;right:25px;background:var(--night);color:#fff;opacity:0;visibility:hidden;transform:translateY(12px);transition:.35s var(--ease)}
+.totop.on{opacity:1;visibility:visible;transform:none}.totop .ic{transform:rotate(-90deg)}
+/* mobile tab bar */
+@media(max-width:760px){
+ .bar{display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:#ffffffcc;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px;transition:background .2s,color .2s}
+ .bar a .ic{width:22px;height:22px}.bar a[aria-current]{color:var(--turq)}
+ .bar a.mid{background:var(--gold);color:var(--night);margin:0 3px}
+ .bar a:active{background:#ffffff1a}
+ .bar.off{transform:none;visibility:visible}
+ .wa{bottom:calc(84px + env(safe-area-inset-bottom));width:50px;height:50px;right:14px}
+ .totop{bottom:calc(144px + env(safe-area-inset-bottom));right:18px}
+ body{padding-bottom:70px}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none!important}.hero .glow,.hero .chip1,.hero .chip2,.hero .chip3{animation:none!important}.hero h1 .w{opacity:1;transform:none;animation:none!important}.hvis .hp1 img{transform:scale(1.06)}.prog{display:none}}
+@media(max-width:760px){.wa{display:none}.totop{bottom:calc(82px + env(safe-area-inset-bottom));right:14px}
+ .bar a.mid{background:none;color:#fff}.bar a.mid .ic{width:48px;height:48px;padding:12px;margin-top:-26px;border-radius:50%;background:var(--gold);color:var(--night);box-shadow:0 0 0 5px var(--night),0 10px 24px -6px #2dd4bf99;animation:beat 2.4s ease-in-out infinite}}

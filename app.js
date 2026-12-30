@@ -96,3 +96,51 @@ $$('.mapbox').forEach(m => $('button', m).addEventListener('click', () => {
   f.src = m.dataset.src; f.title = m.dataset.title; f.referrerPolicy = 'no-referrer-when-downgrade';
   m.replaceWith(f); f.focus();
 }));
+
+/* ===== v4 motion layer ===== */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* headline word-by-word */
+const h1 = $('.hero h1');
+if (h1 && !calm) {
+  let i = 0;
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) { frag.append(w); return; }
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.style.animationDelay = (0.1 + i++ * 0.07) + 's'; frag.append(s);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(h1);
+}
+/* count-up stats */
+const cnt = $$('[data-n]');
+if (cnt.length && 'IntersectionObserver' in window && !calm) {
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    const el = e.target, end = parseFloat(el.dataset.n), dec = (el.dataset.n.split('.')[1] || '').length, t0 = performance.now(), dur = 1600;
+    const loc = document.documentElement.lang.startsWith('mr') ? 'mr-IN' : 'en-IN';
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(tick); else el.textContent = el.dataset.n; };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  cnt.forEach(el => co.observe(el));
+}
+/* scroll progress, parallax, back to top */
+const prog = $('.prog'), top2 = $('.totop'), hp = $('.hvis .hp1 img');
+let ticking = false;
+const onScroll = () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  if (prog) prog.style.setProperty('--p', h > 0 ? y / h : 0);
+  if (top2) top2.classList.toggle('on', y > innerHeight * 1.2);
+  if (hp && !calm && y < innerHeight) hp.style.setProperty('--py', (y * 0.12).toFixed(1) + 'px');
+  ticking = false;
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+if (top2) top2.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
+/* cursor spotlight on cards */
+if (matchMedia('(hover: hover)').matches) $$('.wcard, .dcard, .qgrid a').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+}));
