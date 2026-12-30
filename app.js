@@ -117,7 +117,7 @@ if (h1 && !calm) {
 }
 /* count-up stats */
 const cnt = $$('[data-n]');
-if (cnt.length && 'IntersectionObserver' in window && !calm) {
+if (cnt.length && 'IntersectionObserver' in window) {
   const co = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; co.unobserve(e.target);
     const el = e.target, end = parseFloat(el.dataset.n), dec = (el.dataset.n.split('.')[1] || '').length, t0 = performance.now(), dur = 1600;

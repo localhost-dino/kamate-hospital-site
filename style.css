@@ -410,3 +410,59 @@ details summary{cursor:pointer}details[open] p{animation:rise .45s var(--ease)}
 .tlist .t:hover b{color:var(--coral-d)}
 .qform{border-top:4px solid var(--coral)}
 .em{background:linear-gradient(90deg,#b3311f,#d9452b)}
+/* ===== v7 Apex-style palette: navy + teal + crimson, white cards with pastel icon tiles ===== */
+:root{--night:#0f2557;--ocean:#163a7a;--teal:#0e7c78;--gold:#2dd4bf;--gold2:#99f6e4;--turq:#5eead4;--crimson:#e11d48;--coral:#14b8a6;--coral-d:#0e7c78;--peach:#f0fdfa;--sky:#f1f5ff}
+.strip{background:linear-gradient(90deg,#e11d48,#be123c)!important;color:#fff}.strip .ic,.strip b{color:#fff}
+.hero,.marq,.bar{background:radial-gradient(90% 70% at 80% 20%,#1e4fa833,transparent 60%),linear-gradient(160deg,#0f2557 0%,#0b1d47 100%)}
+.hero:before{background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 100%;mask:radial-gradient(80% 80% at 70% 40%,#000,transparent)}
+.hero .glow{background:radial-gradient(40% 35% at 75% 25%,#14b8a640,transparent 70%),radial-gradient(35% 30% at 15% 80%,#3b82f633,transparent 70%)}
+.hero h1 em .w,.hero h1 em,h2 em{background:linear-gradient(90deg,#5eead4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .kick{color:#5eead4}.ecg path{stroke:#5eead4;filter:drop-shadow(0 0 6px #14b8a6)}
+.btn.gold{background:linear-gradient(135deg,#0f8f8a,#0a6f6b);color:#fff;font-weight:700;box-shadow:0 12px 28px -10px #0d948899,inset 0 1px 0 #ffffff33}
+.btn.gold:hover{box-shadow:0 18px 36px -10px #0d9488cc,inset 0 1px 0 #ffffff33;filter:brightness(1.06)}
+.prog{background:linear-gradient(90deg,#14b8a6,#3b82f6)}
+.kick,.find .kick,.faq .kick,.treat .kick{color:var(--teal)}
+.intro{background:#fff}
+.find{background:linear-gradient(160deg,#f0fdfa 0%,#f1f5ff 100%)}
+.ayu{background:linear-gradient(120deg,#f1f5ff,#f0fdfa)}
+.say{background:linear-gradient(135deg,#0f2557,#163a7a);color:#fff}
+.say .kick,.say h2,.say blockquote{color:#fff}.say cite{color:#ffffffc7;opacity:1}.say .kick:before{background:#5eead4}.say .kick{color:#5eead4}
+.say .rbadge .ic{color:#f59e0b}
+.book{background:radial-gradient(60% 70% at 0% 100%,#14b8a633,transparent 60%),linear-gradient(135deg,#0f2557,#1e4fa8)}
+.faq{background:#f8fafc}.faq details{border-color:#0f255720}.faq details[open] summary{color:var(--teal)}
+.em{background:linear-gradient(90deg,#e11d48,#be123c)}
+.stats div:nth-child(odd) dt{color:#1e4fa8}.stats div:nth-child(even) dt{color:#0e7c78}
+.qform{border-top:4px solid #14b8a6}
+/* white cards with pastel icon tiles (like the reference) */
+.why{background:linear-gradient(180deg,#f1f5ff,#fff);color:var(--ink)}.why h2{color:var(--ink)}.why .kick{color:var(--teal)}
+.wgrid{background:none;border:0;gap:18px}
+.wcard{background:#fff;border:1px solid #0f255714;border-radius:20px;box-shadow:0 14px 34px -22px #0f255755;color:var(--ink)}
+.wcard p{color:var(--soft)}
+.wcard .ic,.qgrid a .ic{width:52px;height:52px;padding:13px;border-radius:14px;color:#0e7c78;background:#ccfbf1}
+.wcard:nth-child(6n+2) .ic,.qgrid a:nth-child(6n+2) .ic{color:#be123c;background:#ffe4e6}
+.wcard:nth-child(6n+3) .ic,.qgrid a:nth-child(6n+3) .ic{color:#15803d;background:#dcfce7}
+.wcard:nth-child(6n+4) .ic,.qgrid a:nth-child(6n+4) .ic{color:#1d4ed8;background:#dbeafe}
+.wcard:nth-child(6n+5) .ic,.qgrid a:nth-child(6n+5) .ic{color:#b45309;background:#fef3c7}
+.wcard:nth-child(6n) .ic,.qgrid a:nth-child(6n) .ic{color:#7e22ce;background:#f3e8ff}
+@media(max-width:980px){.quick{background:#f1f5ff}.quick .qh{color:var(--teal)}
+ .qgrid a{background:#fff;border:1px solid #0f255714;color:var(--ink);box-shadow:0 10px 24px -18px #0f255766}.qgrid span{color:var(--soft)}
+ .qgrid a.qg{background:linear-gradient(135deg,#0f8f8a,#0a6f6b);color:#fff;border-color:transparent}.qgrid a.qg span{color:#ffffffd9}.qgrid a.qg .ic{background:#ffffff26;color:#fff}}
+@media(max-width:760px){.wcard{background:#fff}}
+.bar a.mid .ic{background:linear-gradient(135deg,#14b8a6,#0a6f6b);color:#fff}.bar a[aria-current]{color:#5eead4}
+.dchip[aria-pressed=true]{background:linear-gradient(135deg,#0f8f8a,#0a6f6b);border-color:#0e7c78}
+.dcard .dtx em{background:linear-gradient(135deg,#0f8f8a,#0a6f6b);color:#fff}
+
+/* ===== phone motion: touch devices get their own effects (hover effects never fire on phones) ===== */
+@media(max-width:760px){
+ .js .rv{transform:translateY(34px) scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+ .js .rv.in{transform:none}
+ .hero .glow{animation:drift 14s ease-in-out infinite alternate}
+ .btn.gold:after{animation:shine 3.2s ease-in-out 1.5s infinite}
+ .wcard.rv.in .ic,.qgrid a .ic{animation:pop .6s var(--ease) both}
+ .btn:active,.qgrid a:active,.t:active,.wcard:active,.dcard:active{transform:scale(.96)}
+ .t.rv.in .tim img{animation:zoomin 1.4s var(--ease) both}
+}
+@keyframes shine{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes zoomin{from{transform:scale(1.18)}}
+.qgrid a{opacity:1}
+.js .qgrid a{animation:float-in .6s var(--ease) both}.js .qgrid a:nth-child(2){animation-delay:.08s}.js .qgrid a:nth-child(3){animation-delay:.16s}.js .qgrid a:nth-child(4){animation-delay:.24s}.js .qgrid a:nth-child(5){animation-delay:.32s}.js .qgrid a:nth-child(6){animation-delay:.4s}
