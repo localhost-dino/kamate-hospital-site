@@ -1,4 +1,8 @@
 document.documentElement.classList.add('js');
+/* always open at the top of the page (no restored scroll position, no jump to #section) */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+scrollTo(0, 0); addEventListener('load', () => scrollTo(0, 0)); addEventListener('pageshow', e => { if (e.persisted) scrollTo(0, 0); });
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* reveal on scroll */
