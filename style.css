@@ -199,3 +199,22 @@ footer .fpages a{display:inline-flex;align-items:center;min-height:44px;padding:
 footer .fpages a:hover{border-color:var(--gold);color:var(--gold2)}
 footer .fpages a.fbook{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:600}
 footer .fpages a.fbook:hover{color:var(--night);filter:brightness(1.08)}
+/* mobile polish v2 */
+@media(max-width:760px){
+ :root{--gap:68px}
+ h2{font-size:34px;line-height:1.08}
+ .hero{padding:26px 20px 40px;gap:28px}.hero .htext{order:1}.hvis{order:2;aspect-ratio:1/.86}
+ .hero h1{font-size:48px;line-height:1}:lang(mr) .hero h1{font-size:40px}
+ .hero .acts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:26px}
+ .fgrid{gap:18px}.body{height:220px}
+ .opts{grid-template-columns:1fr 1fr;gap:8px}.opts button{font-size:15px;padding:12px 14px;min-height:64px;border-radius:14px;line-height:1.25}
+ .opts button:hover{transform:none}
+ .wgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;background:none;border:0;border-radius:0;margin:0 -20px;padding:4px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .wgrid::-webkit-scrollbar{display:none}
+ .wcard{flex:0 0 78%;scroll-snap-align:center;border:1px solid var(--line-d);border-radius:20px;background:#ffffff08}
+ .ayu img{aspect-ratio:16/9}
+ .t{grid-template-columns:84px 1fr}.tt h3{font-size:24px}
+ .bar{grid-template-columns:1fr 1fr}
+ .btn:active,.opts button:active,.wcard:active{transform:scale(.97)}
+ .stats{margin-top:40px}
+}
