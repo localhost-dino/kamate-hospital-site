@@ -194,9 +194,8 @@ footer a{text-decoration:none;display:inline-block;padding:4px 0}footer a:hover{
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 @media(max-width:1180px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--night)}}
 .stats dd{text-align:left}
-.mnav{display:none}
-@media(max-width:1180px){.top{flex-wrap:wrap;row-gap:8px}.brand{margin-right:auto}.burger,.js .nav,.nav{display:none!important}
- .mnav{display:flex;order:9;flex:0 0 calc(100% + 36px);margin:0 -18px -10px;padding:2px 18px 10px;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line-d);padding-top:10px}
- .mnav::-webkit-scrollbar{display:none}
- .mnav a{flex:none;text-decoration:none;color:#ffffffd9;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line-d);border-radius:999px;white-space:nowrap}
- .mnav a[aria-current]{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:600}}
+.fpages{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+footer .fpages a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-d);border-radius:999px;color:#fff;transition:background .2s,border-color .2s,color .2s}
+footer .fpages a:hover{border-color:var(--gold);color:var(--gold2)}
+footer .fpages a.fbook{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:600}
+footer .fpages a.fbook:hover{color:var(--night);filter:brightness(1.08)}
