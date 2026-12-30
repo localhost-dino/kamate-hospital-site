@@ -191,7 +191,7 @@ footer a{text-decoration:none;display:inline-block;padding:4px 0}footer a:hover{
  .bar.off{transform:translateY(110%);visibility:hidden}.bar .btn{padding:0 10px;white-space:nowrap;font-size:16px;min-height:50px}.bar .btn.line{background:none;color:#fff;border:1px solid #ffffff66}}
 @media(max-width:380px){.brand span{font-size:18px}.lang{font-size:14px;padding:0 10px}.bar .btn{font-size:15px}}
 @media(pointer:coarse){footer a,.visit dd a{min-height:44px;display:inline-flex;align-items:center}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-name:fade!important;animation-duration:.6s!important;animation-iteration-count:1!important}html{scroll-behavior:auto}.js .rv{transform:none;transition:opacity .8s ease}.ring{display:none}}@keyframes fade{from{opacity:0}}
 @media(max-width:1180px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--night)}}
 .stats dd{text-align:left}
 .fpages{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
