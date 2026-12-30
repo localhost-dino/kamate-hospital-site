@@ -226,3 +226,9 @@ footer .fpages a.fbook:hover{color:var(--night);filter:brightness(1.08)}
  .js .rv{transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
  .wgrid{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 }
+/* highlighted "Read about this treatment" buttons */
+.dcard .dtx em{justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:0 20px;min-height:46px;border-radius:999px;background:var(--gold);color:var(--night);font-style:normal;font-weight:600;font-size:16px;border:0;box-shadow:0 10px 24px -12px #d2b47acc;transition:filter .2s,transform .25s var(--ease)}
+.dcard .dtx em .ic{width:18px;height:18px;transition:transform .25s var(--ease)}
+.dcard:hover .dtx em{filter:brightness(1.07)}.dcard:hover .dtx em .ic{transform:translateX(4px)}
+.dcard:active .dtx em{transform:scale(.97)}
+@media(max-width:760px){.dcard .dtx em{width:100%;justify-content:center;min-height:50px}}
