@@ -195,7 +195,7 @@ footer a{text-decoration:none;display:inline-block;padding:4px 0}footer a:hover{
  .bar.off{transform:translateY(110%);visibility:hidden}.bar .btn{padding:0 10px;white-space:nowrap;font-size:16px;min-height:50px}.bar .btn.line{background:none;color:#fff;border:1px solid #ffffff66}}
 @media(max-width:380px){.brand span{font-size:18px}.lang{font-size:14px;padding:0 10px}.bar .btn{font-size:15px}}
 @media(pointer:coarse){footer a,.visit dd a{min-height:44px;display:inline-flex;align-items:center}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-name:fade!important;animation-duration:.6s!important;animation-iteration-count:1!important}html{scroll-behavior:auto}.js .rv{transform:none;transition:opacity .8s ease}.ring{display:none}}@keyframes fade{from{opacity:0}}
+
 @media(max-width:1180px){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--night)}}
 .stats dd{text-align:left}
 .fpages{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
@@ -328,7 +328,7 @@ details summary{cursor:pointer}details[open] p{animation:rise .45s var(--ease)}
 
  .totop{bottom:calc(144px + env(safe-area-inset-bottom));right:18px}
  body{padding-bottom:70px}}
-@media(prefers-reduced-motion:reduce){.mtrack{animation:none!important}.hero .glow,.hero .chip1,.hero .chip2,.hero .chip3{animation:none!important}.hero h1 .w{opacity:1;transform:none;animation:none!important}.hvis .hp1 img{transform:scale(1.06)}.prog{display:none}}
+
 @media(max-width:760px){.totop{bottom:calc(82px + env(safe-area-inset-bottom));right:14px}
  .bar a.mid{background:none;color:#fff}.bar a.mid .ic{width:48px;height:48px;padding:12px;margin-top:-26px;border-radius:50%;background:var(--gold);color:var(--night);box-shadow:0 0 0 5px var(--night),0 10px 24px -6px #ff6b5799;animation:beat 2.4s ease-in-out infinite}}
 /* floating WhatsApp renamed (.wa is the form's send button) */
@@ -377,7 +377,7 @@ details summary{cursor:pointer}details[open] p{animation:rise .45s var(--ease)}
 .js .aimg.rv img,.js .pimg img{clip-path:inset(0 0 0 0 round 24px);transition:clip-path 1.2s var(--ease),transform 1.6s var(--ease)}
 .js .aimg:not(.in) img{clip-path:inset(18% 10% 18% 10% round 40px);transform:scale(1.12)}
 .btn.big{transition:transform .3s var(--ease),box-shadow .3s,background .3s}
-@media(prefers-reduced-motion:reduce){.ecg,.dchip,.step:not([hidden]){animation:none!important}.ecg path{stroke-dasharray:none;animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}.js .aimg:not(.in) img{clip-path:none;transform:none}}
+
 /* ===== v5 royal blue + coral polish ===== */
 .btn.gold{background:linear-gradient(135deg,#ffb199 0%,#ff6b57 55%,#ff8a3d 100%);color:#0b1f4f;font-weight:700}
 .hero,.marq,.bar,.strip{background:radial-gradient(120% 90% at 85% 10%,#1d4ed8 0%,transparent 55%),linear-gradient(160deg,#0b2a6f 0%,#0a1f55 100%)}

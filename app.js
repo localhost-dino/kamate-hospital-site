@@ -74,7 +74,7 @@ if (f) {
     }
     const first = steps[s].querySelector('input, select, textarea');
     if (first && s !== 3) first.focus({ preventScroll: true });
-    f.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    f.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   next.addEventListener('click', () => { if (check(at)) show(at + 1); });
   prev.addEventListener('click', () => show(at - 1));
@@ -98,7 +98,7 @@ $$('.mapbox').forEach(m => $('button', m).addEventListener('click', () => {
 }));
 
 /* ===== v4 motion layer ===== */
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = false; /* owner's choice: animations play on every device */
 /* headline word-by-word */
 const h1 = $('.hero h1');
 if (h1 && !calm) {
