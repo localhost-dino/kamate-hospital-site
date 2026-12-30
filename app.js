@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 /* reveal on scroll */
 const rv = $$('.rv');
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: innerWidth <= 760 ? '0px 0px 10% 0px' : '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '0px 0px -6% 0px' });
   rv.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
 } else rv.forEach(el => el.classList.add('in'));
 
@@ -119,12 +119,12 @@ if (h1 && !calm) {
 const cnt = $$('[data-n]');
 if (cnt.length && 'IntersectionObserver' in window) {
   const co = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; co.unobserve(e.target);
-    const el = e.target, end = parseFloat(el.dataset.n), dec = (el.dataset.n.split('.')[1] || '').length, t0 = performance.now(), dur = 1600;
+    if (!e.isIntersecting || e.intersectionRatio < .6) { if (e.isIntersecting || e.target._run) return; e.target._done = false; e.target.textContent = e.target.dataset.n.includes('.') ? '0.0' : '0'; return; }
+    if (e.target._run || e.target._done) return; e.target._done = true; e.target._run = true; const el = e.target, end = parseFloat(el.dataset.n), dec = (el.dataset.n.split('.')[1] || '').length, t0 = performance.now(), dur = 1600;
     const loc = document.documentElement.lang.startsWith('mr') ? 'mr-IN' : 'en-IN';
-    const tick = t => { const k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(tick); else el.textContent = el.dataset.n; };
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(tick); else { el.textContent = el.dataset.n; el._run = false; } };
     requestAnimationFrame(tick);
-  }), { threshold: .6 });
+  }), { threshold: [0, .6] });
   cnt.forEach(el => co.observe(el));
 }
 /* scroll progress, parallax, back to top */
