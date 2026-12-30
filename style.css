@@ -346,3 +346,35 @@ details summary{cursor:pointer}details[open] p{animation:rise .45s var(--ease)}
 .qform .btn{min-height:50px}.qform .ferr{grid-column:1/-1;margin:0}
 @media(max-width:980px){.qform{grid-template-columns:1fr 1fr}.qform .btn{grid-column:1/-1}}
 @media(max-width:760px){.qbook{margin-top:-24px;padding:0 14px}.qform{grid-template-columns:1fr;padding:22px 18px}}
+/* ===== booking v2 ===== */
+.dchips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.dchip{display:grid;justify-items:center;gap:2px;padding:10px 4px;border:1px solid #073b3626;border-radius:14px;background:#f6fbfa;font:inherit;color:var(--ink);cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+.dchip small{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dchip b{font-size:22px;line-height:1.1}.dchip span{font-size:12px;color:var(--soft)}
+.dchip:hover{transform:translateY(-3px);border-color:var(--teal)}
+.dchip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff;transform:translateY(-3px)}.dchip[aria-pressed=true] small,.dchip[aria-pressed=true] span{color:#ffffffb8}
+.dother{font-size:14px;color:var(--soft)}
+@media(max-width:560px){.dchips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mform label{position:relative}
+.mform label.good:after{content:"";position:absolute;right:14px;bottom:17px;width:14px;height:8px;border:solid var(--teal);border-width:0 0 3px 3px;transform:rotate(-45deg);animation:pop .35s var(--ease)}
+.step:not([hidden]){animation:stepin .45s var(--ease)}
+@keyframes stepin{from{opacity:0;transform:translateX(24px)}}
+.mbar i{transition:width .6s var(--ease)}
+.msteps li.ok span{animation:pop .4s var(--ease)}
+.done{display:grid;justify-items:center;text-align:center;gap:14px;padding:28px 20px}
+.done[hidden]{display:none}.done .acts{justify-content:center;flex-wrap:wrap}
+.tick{width:72px;height:72px}.tick circle{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:160;stroke-dashoffset:160;animation:draw .7s var(--ease) forwards}
+.tick path{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s var(--ease) .55s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mform.sent .step,.mform.sent .mnav,.mform.sent .msteps,.mform.sent .mbar{display:none}
+/* ===== motion v2 ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .25s ease both}::view-transition-new(root){animation:vt-in .4s var(--ease) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}@keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+.ecg{position:absolute;left:0;right:0;bottom:6%;width:100%;height:90px;z-index:-1;pointer-events:none}
+.ecg path{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:.18 1;stroke-dashoffset:1.18;opacity:.55;filter:drop-shadow(0 0 6px #2dd4bf);animation:ecg 4.5s linear infinite;vector-effect:non-scaling-stroke}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.js .kick:before{transform-origin:0 50%;transition:transform .9s var(--ease) .2s}.js .rv:not(.in) .kick:before{transform:scaleX(0)}
+.js .aimg.rv img,.js .pimg img{clip-path:inset(0 0 0 0 round 24px);transition:clip-path 1.2s var(--ease),transform 1.6s var(--ease)}
+.js .aimg:not(.in) img{clip-path:inset(18% 10% 18% 10% round 40px);transform:scale(1.12)}
+.btn.big{transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+@media(prefers-reduced-motion:reduce){.ecg,.dchip,.step:not([hidden]){animation:none!important}.ecg path{stroke-dasharray:none;animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}.js .aimg:not(.in) img{clip-path:none;transform:none}}

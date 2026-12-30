@@ -156,3 +156,44 @@ if (qf) qf.addEventListener('submit', e => {
   location.href = qf.getAttribute('action');
 });
 if (f) { try { const q = JSON.parse(sessionStorage.getItem('kq') || 'null'); if (q) { sessionStorage.removeItem('kq'); f.n.value = q.n; f.ph.value = q.ph; f.dep.selectedIndex = q.dep; $('[data-next]', f).click(); } } catch (_) {} }
+
+/* ===== booking v2: date chips, live ticks, calendar file ===== */
+if (f) {
+  const dc = $('.dchips', f);
+  if (dc) {
+    const loc = document.documentElement.lang.startsWith('mr') ? 'mr-IN' : 'en-IN', pad2 = n => String(n).padStart(2, '0');
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(); d.setDate(d.getDate() + i);
+      const v = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dchip'; b.dataset.v = v; b.setAttribute('aria-pressed', 'false');
+      const top = document.createElement('small'); top.textContent = i === 0 ? dc.dataset.tod : i === 1 ? dc.dataset.tom : d.toLocaleDateString(loc, { weekday: 'short' });
+      const big = document.createElement('b'); big.textContent = d.toLocaleDateString(loc, { day: 'numeric' });
+      const mon = document.createElement('span'); mon.textContent = d.toLocaleDateString(loc, { month: 'short' });
+      b.append(top, big, mon); dc.append(b);
+    }
+    const sync = () => $$('.dchip', dc).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === f.dt.value));
+    dc.addEventListener('click', e => { const b = e.target.closest('.dchip'); if (!b) return; f.dt.value = b.dataset.v; f.dt.setAttribute('aria-invalid', 'false'); $('#e-dt').hidden = true; sync(); });
+    f.dt.addEventListener('input', sync);
+  }
+  /* green tick when a field becomes valid */
+  const ok = { n: v => v.trim().length >= 2, ph: v => /^[6-9]\d{9}$/.test(v.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '')) };
+  ['n', 'ph'].forEach(k => f[k].addEventListener('input', () => { const good = ok[k](f[k].value); f[k].parentElement.classList.toggle('good', good); if (good) { f[k].setAttribute('aria-invalid', 'false'); $('#e-' + k).hidden = true; } }));
+  /* calendar file for the requested slot (morning 10:00, afternoon 14:00, evening 18:00) */
+  const ics = $('[data-ics]', f);
+  if (ics) ics.addEventListener('click', () => {
+    if (!f.dt.value) return;
+    const slot = [...f.querySelectorAll('[name=t]')].findIndex(r => r.checked), hh = [10, 14, 18][slot] || 10;
+    const d = f.dt.value.replace(/-/g, ''), st = `${d}T${String(hh).padStart(2, '0')}0000`, en = `${d}T${String(hh + 1).padStart(2, '0')}0000`;
+    const esc = t => t.replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kamate Hospital//Request//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@kamate`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`, `DTSTART;TZID=Asia/Kolkata:${st}`, `DTEND;TZID=Asia/Kolkata:${en}`, `SUMMARY:${esc(f.dataset.title + ' – ' + f.dep.value)}`, `LOCATION:${esc(f.dataset.addr || '')}`, `DESCRIPTION:${esc(f.dataset.msg)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); a.download = 'kamate-appointment.ics'; document.body.append(a); a.click(); a.remove();
+  });
+  /* hide the form steps once the request is sent, show the success panel */
+  f.addEventListener('submit', () => { if ($('.done', f).hidden) return; f.classList.add('sent'); $('.done', f).scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); });
+}
+/* stagger cards inside each grid, magnetic main buttons */
+$$('.wgrid, .tlist, .dgrid').forEach(g => [...g.children].forEach((c, i) => { if (c.classList.contains('rv')) c.style.transitionDelay = Math.min(i, 6) * 90 + 'ms'; }));
+if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.btn.big').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
