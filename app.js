@@ -89,3 +89,10 @@ if (f) {
     setTimeout(() => { busy = false; send.disabled = false; label.textContent = old; }, 4000);
   });
 }
+
+/* map loads only when asked (faster page, no Google request until then) */
+$$('.mapbox').forEach(m => $('button', m).addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = m.dataset.src; f.title = m.dataset.title; f.referrerPolicy = 'no-referrer-when-downgrade';
+  m.replaceWith(f); f.focus();
+}));
