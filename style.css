@@ -247,3 +247,5 @@ footer .fpages a.fbook:hover{color:var(--night);filter:brightness(1.08)}
 }
 @media(min-width:761px) and (max-width:980px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 :lang(mr) .qh{letter-spacing:0;font-size:15px}
+.visit .btn.ghost,.res .btn.ghost{background:transparent;color:var(--night);border-color:#04232a40;backdrop-filter:none}
+.visit iframe{background:#dfe8e6}
