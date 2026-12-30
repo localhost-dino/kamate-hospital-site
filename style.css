@@ -390,3 +390,23 @@ details summary{cursor:pointer}details[open] p{animation:rise .45s var(--ease)}
 .dchip[aria-pressed=true]{background:linear-gradient(135deg,#1d4ed8,#0b2a6f);border-color:#1d4ed8}
 .hero h1 em .w{background:linear-gradient(90deg,#7db4ff,#ffb199);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 .hero h1 em:has(.w){background:none;-webkit-text-fill-color:initial}
+/* ===== v6 colour rhythm: bold opposites (navy / coral) alternating with soft gradients ===== */
+:root{--coral:#ff6b57;--coral-d:#c2410c;--peach:#fff3ee;--sky:#eef4ff}
+.intro{background:linear-gradient(180deg,var(--sky),#fff)}
+.find{background:linear-gradient(160deg,var(--peach) 0%,#fdf0ff 50%,var(--sky) 100%)}
+.find .kick,.faq .kick,.treat .kick{color:var(--coral-d)}
+.treat{background:#fff}
+.why .ic,.quick .ic{color:var(--coral)}
+.why{background:radial-gradient(70% 80% at 100% 0%,#1d4ed855,transparent 60%),linear-gradient(160deg,#0b2a6f,#0a1f55)}
+.ayu{background:linear-gradient(120deg,var(--sky) 0%,var(--peach) 100%)}
+.say{background:linear-gradient(135deg,#ff7a5c 0%,#ff6b57 45%,#ff9a62 100%);color:#0b1f4f}
+.say .kick,.say h2,.say blockquote,.say cite{color:#0b1f4f}.say cite{opacity:.85}.say .kick:before{background:#0b1f4f}
+.say .rbadge{background:#fff;color:#0b1f4f;box-shadow:0 20px 40px -20px #7a2a1a80}.say .rbadge .ic{color:var(--coral-d)}
+.book{background:radial-gradient(60% 70% at 0% 100%,#ff6b5733,transparent 60%),linear-gradient(135deg,#0b2a6f,#1d4ed8)}
+.faq{background:var(--peach)}
+.faq details{border-color:#c2410c26}.faq summary::marker,.faq details[open] summary{color:var(--coral-d)}
+.visit{background:linear-gradient(180deg,#fff,var(--sky))}
+.stats div:nth-child(even) dt{color:#e8492f}
+.tlist .t:hover b{color:var(--coral-d)}
+.qform{border-top:4px solid var(--coral)}
+.em{background:linear-gradient(90deg,#b3311f,#d9452b)}
