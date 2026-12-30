@@ -1,18 +1,91 @@
+document.documentElement.classList.add('js');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* reveal on scroll */
+const rv = $$('.rv');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  rv.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
+} else rv.forEach(el => el.classList.add('in'));
+
+/* header shadow + mobile menu */
+const hdr = $('.top');
+addEventListener('scroll', () => hdr && hdr.classList.toggle('sc', scrollY > 10), { passive: true });
+const burger = $('.burger'), nav = $('#nav');
+if (burger && nav) {
+  const set = open => {
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
+    $('.sr', burger).textContent = open ? burger.dataset.close : burger.dataset.open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) nav.querySelector('a').focus();
+  };
+  burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); burger.focus(); } });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+}
+
+/* "Where does it hurt?" picker */
 const pick = (k, byTouch) => {
-  document.querySelectorAll('.opts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  document.querySelectorAll('.dot, .org').forEach(d => d.classList.toggle('on', d.dataset.k === k));
-  document.querySelectorAll('.res').forEach(r => { r.hidden = r.dataset.k !== k; });
-  if (byTouch && innerWidth <= 760) document.querySelector('.out').scrollIntoView({ block: 'center' });
+  $$('.opts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $$('.dot, .org').forEach(d => d.classList.toggle('on', d.dataset.k === k));
+  $$('.res').forEach(r => { r.hidden = r.dataset.k !== k; });
+  if (byTouch && innerWidth <= 760) $('.out').scrollIntoView({ block: 'center' });
 };
-document.querySelectorAll('.opts button, .dot').forEach(e => e.addEventListener('click', () => pick(e.dataset.k, true)));
-const bar = document.querySelector('.bar'), main = document.querySelector('.btn.big');
+$$('.opts button, .dot').forEach(e => e.addEventListener('click', () => pick(e.dataset.k, true)));
+
+/* mobile call bar hides while the main CTA is on screen */
+const bar = $('.bar'), main = $('.hero .btn, .phead .btn, .appt .mform');
 if (bar && main && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('off', e.isIntersecting)).observe(main);
-document.querySelectorAll('.bform').forEach(f => f.addEventListener('submit', e => {
-  e.preventDefault();
-  const n = f.n.value.trim(), err = f.querySelector('.ferr');
-  err.hidden = !!n; f.n.setAttribute('aria-invalid', !n);
-  if (!n) { f.n.focus(); return; }
-  const d = f.querySelector('[name=d]:checked'), D = f.dataset;
-  const t = `${D.msg}\n${D.mn}: ${n}\n${D.mp}: ${f.p.value}\n${D.md}: ${d ? d.value : ''}`;
-  window.open(`https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
-}));
+
+/* multi-step appointment request (opens WhatsApp; nothing is stored) */
+const f = $('.mform');
+if (f) {
+  const steps = $$('.step', f), marks = $$('.msteps li', f), D = f.dataset;
+  const prev = $('[data-prev]', f), next = $('[data-next]', f), send = $('[type=submit]', f);
+  const pad = n => String(n).padStart(2, '0');
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const max = new Date(); max.setDate(max.getDate() + 90);
+  f.dt.min = today(); f.dt.max = `${max.getFullYear()}-${pad(max.getMonth() + 1)}-${pad(max.getDate())}`;
+  let at = 0, busy = false;
+  const err = (input, id, bad) => { $('#' + id).hidden = !bad; input.setAttribute('aria-invalid', bad); return !bad; };
+  const digits = () => f.ph.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const check = s => {
+    if (s === 0) {
+      const a = err(f.n, 'e-n', f.n.value.trim().length < 2);
+      const b = err(f.ph, 'e-ph', !/^[6-9]\d{9}$/.test(digits()));
+      if (!a) f.n.focus(); else if (!b) f.ph.focus();
+      return a && b;
+    }
+    if (s === 2) { const v = f.dt.value, ok = !!v && v >= f.dt.min && v <= f.dt.max; if (!err(f.dt, 'e-dt', !ok)) { f.dt.focus(); return false; } }
+    if (s === 3) { if (!err(f.ok, 'e-ok', !f.ok.checked)) { f.ok.focus(); return false; } }
+    return true;
+  };
+  const fmt = v => new Date(v + 'T00:00').toLocaleDateString(document.documentElement.lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const data = () => [[D.lName, f.n.value.trim()], [D.lPhone, digits()], [D.lDept, f.dep.value], [D.lProb, f.pr.value.trim() || '—'], [D.lDate, fmt(f.dt.value)], [D.lTime, f.querySelector('[name=t]:checked').value]];
+  const show = s => {
+    at = s;
+    steps.forEach((el, i) => { el.hidden = i !== s; });
+    marks.forEach((m, i) => { m.classList.toggle('ok', i < s); i === s ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current'); });
+    $('.mbar i', f).style.width = (s + 1) * 25 + '%';
+    prev.hidden = s === 0; next.hidden = s === 3; send.hidden = s !== 3;
+    if (s === 3) {
+      const dl = $('.review', f); dl.textContent = '';
+      data().forEach(([k, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd'); t.textContent = k; dd.textContent = v; d.append(t, dd); dl.append(d); });
+    }
+    const first = steps[s].querySelector('input, select, textarea');
+    if (first && s !== 3) first.focus({ preventScroll: true });
+    f.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  next.addEventListener('click', () => { if (check(at)) show(at + 1); });
+  prev.addEventListener('click', () => show(at - 1));
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && at < 3) { e.preventDefault(); next.click(); } });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (busy || !check(3)) return;
+    busy = true; send.disabled = true; const label = $('span', send), old = label.textContent; label.textContent = D.sending;
+    const text = D.msg + '\n' + data().map(([k, v]) => `${k}: ${v}`).join('\n');
+    window.open(`https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    $('.done', f).hidden = false;
+    setTimeout(() => { busy = false; send.disabled = false; label.textContent = old; }, 4000);
+  });
+}
